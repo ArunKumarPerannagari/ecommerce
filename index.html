@@ -5,7 +5,8 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Anon - eCommerce Website</title>
+  <title>Nova Shop | Modern Marketplace</title>
+  <meta name="description" content="Nova Shop is a modern ecommerce storefront with search, dark mode, cart, wishlist, and checkout." />
 
   <!--
     - favicon
@@ -15,7 +16,7 @@
   <!--
     - custom css link
   -->
-  <link rel="stylesheet" href="./assets/css/style-prefix.css">
+  <link rel="stylesheet" href="./assets/css/style.css">
 
   <!--
     - google font link
@@ -31,6 +32,59 @@
 
 
   <div class="overlay" data-overlay></div>
+
+  <div class="cart-drawer" data-cart-drawer>
+    <div class="cart-drawer-header">
+      <h2>Shopping Cart</h2>
+      <button class="close-cart-btn" data-cart-close aria-label="Close cart">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+    </div>
+    <div class="cart-items" data-cart-items>
+      <p class="empty-cart">Your cart is empty. Add items to start shopping.</p>
+    </div>
+    <div class="cart-drawer-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <strong data-cart-total>$0.00</strong>
+      </div>
+      <button class="btn btn-primary cart-checkout-btn" data-cart-checkout>Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <div class="auth-modal" data-auth-modal>
+    <div class="auth-modal-content">
+      <button class="auth-close-btn" data-auth-close aria-label="Close login register">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-tab="login">Sign In</button>
+        <button class="auth-tab" data-auth-tab="register">Register</button>
+      </div>
+      <div class="auth-forms">
+        <form class="auth-form active" data-auth-panel="login">
+          <h3>Welcome back</h3>
+          <p>Sign in to access your cart and wishlist.</p>
+          <label>Email address</label>
+          <input type="email" name="loginEmail" placeholder="you@example.com" required>
+          <label>Password</label>
+          <input type="password" name="loginPassword" placeholder="Password" required>
+          <button class="btn btn-primary">Sign In</button>
+        </form>
+        <form class="auth-form" data-auth-panel="register">
+          <h3>Create an account</h3>
+          <p>Get rewards and faster checkout.</p>
+          <label>Full name</label>
+          <input type="text" name="registerName" placeholder="Full name" required>
+          <label>Email address</label>
+          <input type="email" name="registerEmail" placeholder="you@example.com" required>
+          <label>Password</label>
+          <input type="password" name="registerPassword" placeholder="Password" required>
+          <button class="btn btn-primary">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
 
   <!--
     - MODAL
@@ -59,7 +113,7 @@
             <h3 class="newsletter-title">Subscribe Newsletter.</h3>
 
             <p class="newsletter-desc">
-              Subscribe the <b>Anon</b> to get latest products and discount update.
+              Subscribe to <b>Nova Shop</b> for the latest products and discount updates.
             </p>
 
           </div>
@@ -188,15 +242,16 @@
 
       <div class="container">
 
-        <a href="#" class="header-logo">
-          <img src="./assets/images/logo/logo.svg" alt="Anon's logo" width="120" height="36">
+        <a href="#home" class="header-logo">
+          <img src="./assets/images/logo/logo.svg" alt="Nova Shop logo" width="120" height="36">
+          <span class="brand-name">Nova Shop</span>
         </a>
 
         <div class="header-search-container">
 
-          <input type="search" name="search" class="search-field" placeholder="Enter your product name...">
+          <input id="searchInput" type="search" name="search" class="search-field" placeholder="Search Nova Shop products...">
 
-          <button class="search-btn">
+          <button id="searchButton" class="search-btn" aria-label="Search products">
             <ion-icon name="search-outline"></ion-icon>
           </button>
 
@@ -204,18 +259,22 @@
 
         <div class="header-user-actions">
 
-          <button class="action-btn">
+          <button class="action-btn" data-auth-open aria-label="Open login register">
             <ion-icon name="person-outline"></ion-icon>
           </button>
 
-          <button class="action-btn">
+          <button class="action-btn wishlist-btn" aria-label="Wishlist">
             <ion-icon name="heart-outline"></ion-icon>
-            <span class="count">0</span>
+            <span class="count" id="wishlistCount">0</span>
           </button>
 
-          <button class="action-btn">
+          <button class="action-btn cart-btn" aria-label="Shopping cart">
             <ion-icon name="bag-handle-outline"></ion-icon>
-            <span class="count">0</span>
+            <span class="count" id="cartCount">0</span>
+          </button>
+
+          <button class="action-btn theme-toggle-btn" data-theme-toggle aria-label="Toggle dark mode">
+            <ion-icon name="moon-outline"></ion-icon>
           </button>
 
         </div>
@@ -784,9 +843,9 @@
 
             <div class="banner-content">
 
-              <p class="banner-subtitle">Trending item</p>
+              <p class="banner-subtitle">New Season</p>
 
-              <h2 class="banner-title">Women's latest fashion sale</h2>
+              <h2 class="banner-title">Discover stylish essentials</h2>
 
               <p class="banner-text">
                 starting at &dollar; <b>20</b>.00
@@ -804,9 +863,9 @@
 
             <div class="banner-content">
 
-              <p class="banner-subtitle">Trending accessories</p>
+              <p class="banner-subtitle">Premium accessories</p>
 
-              <h2 class="banner-title">Modern sunglasses</h2>
+              <h2 class="banner-title">Premium eyewear collection</h2>
 
               <p class="banner-text">
                 starting at &dollar; <b>15</b>.00
@@ -824,9 +883,9 @@
 
             <div class="banner-content">
 
-              <p class="banner-subtitle">Sale Offer</p>
+              <p class="banner-subtitle">Summer edit</p>
 
-              <h2 class="banner-title">New fashion summer sale</h2>
+              <h2 class="banner-title">Summer styles for every moment</h2>
 
               <p class="banner-text">
                 starting at &dollar; <b>29</b>.99
@@ -846,6 +905,43 @@
 
 
 
+
+
+    <section class="features-section" id="features">
+      <div class="container">
+        <h2 class="title">Why Nova Shop</h2>
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">
+              <ion-icon name="rocket-outline"></ion-icon>
+            </div>
+            <h3>Fast Shipping</h3>
+            <p>Free shipping on orders over $50 and early delivery updates.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">
+              <ion-icon name="shield-checkmark-outline"></ion-icon>
+            </div>
+            <h3>Secure Payments</h3>
+            <p>Trusted checkout with secure card processing and encryption.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">
+              <ion-icon name="heart-circle-outline"></ion-icon>
+            </div>
+            <h3>Wishlist</h3>
+            <p>Save favorites and review them anytime in your personal wishlist.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">
+              <ion-icon name="moon-outline"></ion-icon>
+            </div>
+            <h3>Dark Mode</h3>
+            <p>Toggle between light and dark themes for a comfortable shopping experience.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
 
     <!--
@@ -2361,6 +2457,19 @@
             - PRODUCT GRID
           -->
 
+          <div class="product-filter-bar">
+            <div class="filter-group">
+              <button class="filter-btn active" data-filter="all">All</button>
+              <button class="filter-btn" data-filter="jacket">Jackets</button>
+              <button class="filter-btn" data-filter="shirt">Shirts</button>
+              <button class="filter-btn" data-filter="shoes">Shoes</button>
+              <button class="filter-btn" data-filter="accessories">Accessories</button>
+            </div>
+            <div class="filter-group">
+              <input id="productQuickSearch" type="search" class="search-field" placeholder="Search featured products...">
+            </div>
+          </div>
+
           <div class="product-main">
 
             <h2 class="title">New Products</h2>
@@ -3278,6 +3387,86 @@
 
     </div>
 
+    <section class="checkout-section" id="checkout">
+      <div class="container">
+        <h2 class="title">Checkout</h2>
+        <div class="checkout-grid">
+          <div class="checkout-summary">
+            <h3>Order Summary</h3>
+            <div class="checkout-items" data-checkout-items>
+              <p class="empty-cart">No items added yet. Add products to see your order summary.</p>
+            </div>
+            <div class="checkout-total">
+              <span>Subtotal</span>
+              <strong data-checkout-total>$0.00</strong>
+            </div>
+          </div>
+          <div class="checkout-form">
+            <h3>Billing Details</h3>
+            <form data-checkout-form>
+              <label>Full name</label>
+              <input type="text" name="name" placeholder="John Doe" required>
+              <label>Email</label>
+              <input type="email" name="email" placeholder="john@example.com" required>
+              <label>Shipping address</label>
+              <input type="text" name="address" placeholder="123 Main Street" required>
+              <label>Payment method</label>
+              <select name="payment">
+                <option value="card">Credit / Debit Card</option>
+                <option value="paypal">PayPal</option>
+                <option value="cod">Cash on Delivery</option>
+              </select>
+              <button class="btn btn-primary" type="submit">Place Order</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info">
+            <h2 class="title">Contact Us</h2>
+            <p>Need help? Reach us anytime and we will respond within one business day.</p>
+            <div class="contact-card">
+              <ion-icon name="location-outline"></ion-icon>
+              <div>
+                <h4>Office</h4>
+                <p>419 State 414 Rte, Beaver Dams, NY 14812, USA</p>
+              </div>
+            </div>
+            <div class="contact-card">
+              <ion-icon name="call-outline"></ion-icon>
+              <div>
+                <h4>Phone</h4>
+                <a href="tel:+16079368058">(607) 936-8058</a>
+              </div>
+            </div>
+            <div class="contact-card">
+              <ion-icon name="mail-outline"></ion-icon>
+              <div>
+                <h4>Email</h4>
+                <a href="mailto:support@novashop.com">support@novashop.com</a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-form">
+            <h3>Send us a message</h3>
+            <form>
+              <label>Name</label>
+              <input type="text" placeholder="Your name" required>
+              <label>Email</label>
+              <input type="email" placeholder="Your email" required>
+              <label>Message</label>
+              <textarea placeholder="How can we help?" rows="5" required></textarea>
+              <button class="btn btn-primary" type="submit">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
 
@@ -3512,7 +3701,7 @@
               <ion-icon name="mail-outline"></ion-icon>
             </div>
 
-            <a href="mailto:example@gmail.com" class="footer-nav-link">example@gmail.com</a>
+            <a href="mailto:support@novashop.com" class="footer-nav-link">support@novashop.com</a>
           </li>
 
         </ul>
@@ -3566,7 +3755,7 @@
         <img src="./assets/images/payment.png" alt="payment method" class="payment-img">
 
         <p class="copyright">
-          Copyright &copy; <a href="#">Anon</a> all rights reserved.
+          Copyright &copy; <a href="#">Nova Shop</a> all rights reserved.
         </p>
 
       </div>
